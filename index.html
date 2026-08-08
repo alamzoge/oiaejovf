@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Interactive Love Story 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #fff0f3;
+            --bg-end: #ffe5ec;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --primary-color: #a4133c;
+            --primary-hover: #800f2f;
+            --accent-pink: #ff758f;
+            --accent-gold: #d4af37;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --border-color: #ffb3c1;
+            --shadow: 0 20px 40px rgba(164, 19, 60, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating background particles */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            color: rgba(255, 117, 143, 0.35);
+            animation: floatUp 9s infinite linear;
+            bottom: -50px;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 45px 35px;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fff0f3;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .story-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 25px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+            line-height: 1.85;
+            font-size: 16.5px;
+            color: #333333;
+            text-align: left;
+            position: relative;
+        }
+
+        .story-text {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .story-text i {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .btn-option {
+            background: #ffffff;
+            color: var(--primary-color);
+            border: 2px solid var(--accent-pink);
+            padding: 16px 22px;
+            border-radius: 16px;
+            font-size: 15.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            outline: none;
+        }
+
+        .btn-option:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(164, 19, 60, 0.25);
+        }
+
+        .btn-option:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-option::after {
+            content: "→";
+            font-size: 18px;
+            margin-left: 12px;
+            transition: transform 0.2s;
+        }
+
+        .btn-option:hover::after {
+            transform: translateX(6px);
+        }
+
+        /* Ending Screen Styling */
+        .ending-box {
+            background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+            border: 2px dashed var(--primary-color);
+            padding: 35px 25px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+            animation: fadeIn 0.8s ease-in-out;
+            text-align: center;
+        }
+
+        .ending-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .ending-text {
+            font-size: 17.5px;
+            line-height: 1.9;
+            color: #2b2d42;
+            font-weight: 500;
+        }
+
+        .btn-restart {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(164, 19, 60, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-restart:hover {
+            background: var(--primary-hover);
+            transform: scale(1.05);
+        }
+
+        /* Input Screen */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .name-input {
+            width: 85%;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+
+        .name-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(164, 19, 60, 0.15);
+        }
+
+        .btn-start {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 14px;
+            font-size: 16.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-start:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #8d99ae;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .story-card {
+                font-size: 15px;
+                padding: 22px 18px;
+            }
+            .btn-option {
+                font-size: 14px;
+                padding: 13px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Floating Particles -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <div class="container">
+        <div class="badge">An Interactive Love Story</div>
+        <h1 id="appTitle">Our Day of Magic</h1>
+        <p class="subtitle" id="appSubtitle">Every choice leads to a piece of my heart</p>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen">
+            <div class="story-card" style="text-align: center;">
+                <p>Hello my beautiful angel! ✨<br><br>I created this small digital world just for you. Every decision you make here will guide us through a magical, romantic journey crafted from my deepest thoughts about you.<br><br>Ready to begin?</p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="partnerName" class="name-input" placeholder="Enter your beautiful name..." maxlength="25">
+                <button class="btn-start" onclick="startGame()">Begin Our Journey ✨</button>
+            </div>
+        </div>
+
+        <!-- Story Screen -->
+        <div id="storyContent" style="display: none;">
+            <div class="story-card">
+                <div class="story-text" id="storyText"></div>
+            </div>
+            <div class="options-container" id="optionsContainer"></div>
+        </div>
+
+        <!-- Ending Screen -->
+        <div id="endingContent" style="display: none;">
+            <div class="ending-box">
+                <div class="ending-title" id="endingTitle"></div>
+                <div class="ending-text" id="endingText"></div>
+            </div>
+            <button class="btn-restart" onclick="restartGame()">🔄 Replay Our Story</button>
+        </div>
+
+        <div class="footer-note">Handcrafted with all my love ❤️</div>
+    </div>
+
+    <script>
+        let userName = "My Love";
+
+        const storyTree = {
+            start: {
+                text: () => `The morning sun filters softly through your window, casting a warm golden glow across your room. It's a peaceful weekend morning, and you wake up feeling unusually light and happy.<br><br>As you stretch, you notice two surprises waiting for you: a beautifully wrapped velvet gift box sitting on your bedside table with a note that reads <i>"For ${userName}"</i>, and your phone softly glowing with an unread text message from me.<br><br>What do you reach for first?`,
+                options: [
+                    { text: "🎁 Open the velvet gift box right away", target: "node_box" },
+                    { text: "📱 Check my text message on your phone first", target: "node_text" }
+                ]
+            },
+
+            // Branch A: The Gift Box
+            node_box: {
+                text: () => `You untie the silk ribbon and open the box. Inside lies a handwritten golden card and an ornate vintage key with a small tag: <i>"This key unlocks a day created solely to make ${userName} smile. Look outside your balcony..."</i><br><br>You step outside and see two incredible options waiting for you below!`,
+                options: [
+                    { text: "🏎️ A classic vintage convertible car, ready for a coastal drive", target: "node_coastal" },
+                    { text: "🚂 A private, cozy train carriage decorated with fairy lights", target: "node_train" }
+                ]
+            },
+
+            // Branch B: The Text Message
+            node_text: {
+                text: () => `You pick up your phone and open my text message. It's a sweet voice note followed by a message: <i>"Good morning, my prettiest girl ${userName}. Today, the entire world stops just for us. I have designed two perfect morning escapes for you..."</i><br><br>Which one sounds like your dream morning?`,
+                options: [
+                    { text: "🌿 A peaceful stroll in a hidden glasshouse botanical garden", target: "node_glasshouse" },
+                    { text: "🥐 A private rooftop breakfast with jazz music overlooking the city", target: "node_rooftop" }
+                ]
+            },
+
+            // Node: Coastal Drive
+            node_coastal: {
+                text: () => `We step into the vintage convertible. The sea breeze gently plays with your hair as I play a playlist filled with all your favorite songs.<br><br>I turn to you at a red light, taking your hand in mine, and say: <i>"You look so breathtaking today, ${userName}. Even the sun seems jealous of your radiance."</i><br><br>We arrive near a breathtaking cliffside overlooking the endless blue ocean. What shall we do?`,
+                options: [
+                    { text: "🌊 Walk barefoot along the warm, golden shore", target: "node_beach_walk" },
+                    { text: "🧺 Set up a luxury blanket picnic with strawberries & pastries", target: "node_beach_picnic" }
+                ]
+            },
+
+            // Node: Cozy Train
+            node_train: {
+                text: () => `We board the private wooden carriage. The interior is warm, smelling of cinnamon, fresh coffee, and warm vanilla. Soft fairy lights twinkle above us as the train gently glides through an autumn forest.<br><br>I sit right next to you, wrapping a cozy blanket around your shoulders and sipping hot chocolate together. I whisper: <i>"There is nowhere in the universe I'd rather be than right here with you, ${userName}."</i><br><br>How do we spend this quiet time together?`,
+                options: [
+                    { text: "📖 Read pages from a book of romantic love poems out loud", target: "node_poetry" },
+                    { text: "🎨 Paint a small keepsake canvas painting together of this moment", target: "node_painting" }
+                ]
+            },
+
+            // Node: Glasshouse Garden
+            node_glasshouse: {
+                text: () => `We step inside a grand glasshouse garden filled with blooming jasmine, rare orchids, and small flowing fountains. The air is sweet and fresh, and soft sunlight streams through the glass panes above.<br><br>I reach out and tuck a small white blossom gently behind your ear. <i>"Even among thousands of flowers, ${userName}, my eyes will always only find you."</i><br><br>What catches your heart next?`,
+                options: [
+                    { text: "👑 We weave custom flower crowns for each other", target: "node_crowns" },
+                    { text: "🪙 We toss golden coins into the central fountain and make a wish", target: "node_fountain" }
+                ]
+            },
+
+            // Node: Rooftop Breakfast
+            node_rooftop: {
+                text: () => `We sit at a secluded, sunlit rooftop table surrounded by lush greenery and white linen. Soft saxophone music plays in the background as we enjoy warm croissants, fresh berries, and your favorite coffee.<br><br>I gaze across the table, admiring the way your eyes sparkle when you smile. <i>"Every morning spent with you feels like waking up inside a dream, ${userName}."</i><br><br>What special moment happens next?`,
+                options: [
+                    { text: "💃 We stand up and slow dance softly under the morning sky", target: "node_dance" },
+                    { text: "💌 We exchange sealed handwritten letters we wrote for each other", target: "node_letters" }
+                ]
+            },
+
+            node_beach_walk: {
+                text: () => `We leave our shoes behind and walk along the water's edge. The cool tide brushes against our feet while our fingers remain tightly intertwined.<br><br>I stop, draw a big heart in the wet sand with our initials inside, and look deeply into your eyes: <i>"${userName}, you are the calmest harbor my heart has ever known."</i>`,
+                options: [
+                    { text: "💖 Wrap your arms around my neck and hold me close", target: "ending_starlight" },
+                    { text: "✨ Whisper: 'Promise me we will keep making memories like this forever'", target: "ending_forever" }
+                ]
+            },
+
+            node_beach_picnic: {
+                text: () => `We lay down on the plush velvet blanket, tasting sweet fruits and laughing freely together. As the ocean waves create a soothing rhythm, you rest your head gently on my chest.<br><br>I run my fingers softly through your hair: <i>"My life became infinitely richer the moment you walked into it, ${userName}."</i>`,
+                options: [
+                    { text: "🌸 Kiss my cheek softly and smile with pure contentment", target: "ending_sanctuary" },
+                    { text: "🎶 Close your eyes and listen to my heart beating for you", target: "ending_starlight" }
+                ]
+            },
+
+            node_poetry: {
+                text: () => `I open the vintage poetry book and begin reading verses written hundreds of years ago. But halfway through, I close the book and speak from my heart instead:<br><br><i>"No poet could ever invent words beautiful enough to describe what I feel when I look at you, ${userName}. You are my real-life poetry."</i>`,
+                options: [
+                    { text: "🥺 Look into my eyes with tears of joy", target: "ending_stars" },
+                    { text: "💌 Tell me your favorite thing about us", target: "ending_forever" }
+                ]
+            },
+
+            node_painting: {
+                text: () => `We dip our brushes into pastel paints and create a small artwork together on a little wooden canvas—adding little hearts, a tiny train, and gold stars.<br><br>I hold up our creation and smile: <i>"This little painting is proof that when we combine our worlds, we create masterpiece after masterpiece, ${userName}."</i>`,
+                options: [
+                    { text: "🎨 Sign both our names at the bottom corner", target: "ending_symphony" },
+                    { text: "💖 Hold the canvas together like a prized treasure", target: "ending_sanctuary" }
+                ]
+            },
+
+            node_crowns: {
+                text: () => `I carefully place a delicate crown of wild roses on your head. You look like an absolute queen straight out of a fairy tale.<br><br>I take a step back, admire you with pure adoration, and bow playfully: <i>"My queen ${userName}, my heart belongs entirely to your kingdom."</i>`,
+                options: [
+                    { text: "👑 Place a matching flower crown on my head too", target: "ending_bloom" },
+                    { text: "✨ Laugh softly and take my hand to walk deeper into the garden", target: "ending_symphony" }
+                ]
+            },
+
+            node_fountain: {
+                text: () => `We both hold golden coins in our hands, stand before the crystal fountain, and close our eyes to make a wish.<br><br>After tossing the coins into the water, I lean in and whisper in your ear: <i>"Do you know what I wished for, ${userName}? I wished to spend a thousand lifetimes holding your hand."</i>`,
+                options: [
+                    { text: "🪙 Whisper back: 'My wish already came true when I met you'", target: "ending_stars" },
+                    { text: "💫 Rest your forehead against mine in total peace", target: "ending_bloom" }
+                ]
+            },
+
+            node_dance: {
+                text: () => `I hold your waist gently, bringing you close as we sway slowly to the tender melody. The world below us vanishes, and for a few quiet minutes, time completely stops.<br><br>I rest my cheek against yours: <i>"If I could freeze one moment in time forever, ${userName}, it would be right now in your arms."</i>`,
+                options: [
+                    { text: "🎵 Lean closer and let the music carry us away", target: "ending_golden" },
+                    { text: "💖 Look up at me with a soft, loving smile", target: "ending_starlight" }
+                ]
+            },
+
+            node_letters: {
+                text: () => `We open our handwritten letters at the exact same time. As you read my words, you see paragraphs filled with memories, gratitude, and promises for our future.<br><br>At the bottom of the page, I wrote: <i>"You are my best friend, my greatest adventure, and my endless love, ${userName}."</i>`,
+                options: [
+                    { text: "📜 Fold the letter carefully and keep it close to your heart", target: "ending_golden" },
+                    { text: "✨ Tell me the moment you knew you loved me too", target: "ending_stars" }
+                ]
+            },
+
+            // Endings Data
+            ending_starlight: {
+                isEnding: true,
+                title: "✨ The Starlight Promise",
+                text: () => `No matter where life takes us, ${userName}, my promise to you is unwavering: I will love you fiercely, protect your happiness, and cherish your heart through every season of life. You are my home, my miracle, and my soul's true desire. Forever and always. ❤️`
+            },
+
+            ending_sanctuary: {
+                isEnding: true,
+                title: "🌸 A Forever Sanctuary",
+                text: () => `In your arms, ${userName}, I found a peace I never knew existed. You are my safe haven, my quiet joy, and the brightest spark in my universe. Loving you is the easiest, most natural thing I have ever done.`
+            },
+
+            ending_stars: {
+                isEnding: true,
+                title: "🌌 Written in the Stars",
+                text: () => `Our souls were destined to find each other, ${userName}. Out of 8 billion people on this planet, my heart chose you—and it will keep choosing you, every single day, without a second of hesitation.`
+            },
+
+            ending_symphony: {
+                isEnding: true,
+                title: "🎶 Our Infinite Symphony",
+                text: () => `Life with you, ${userName}, is a masterpiece composed of endless laughter, warm hugs, and sweet quiet moments. Thank you for making my world so impossibly bright and full of magic.`
+            },
+
+            ending_bloom: {
+                isEnding: true,
+                title: "🌷 The Eternal Bloom",
+                text: () => `Like the most beautiful flower in the spring, your love brought warmth and blooming beauty into my life. I promise to tend to your heart with endless tenderness and love, my sweet ${userName}.`
+            },
+
+            ending_golden: {
+                isEnding: true,
+                title: "🌅 The Golden Memory",
+                text: () => `This day may end, ${userName}, but my love for you is timeless. Thank you for being my dream come true. Every second spent with you is a treasure I will guard in my heart forever.`
+            },
+
+            ending_forever: {
+                isEnding: true,
+                title: "💖 My Endless Forever",
+                text: () => `You are my today and all of my tomorrows, ${userName}. I love you more than words can ever capture, more than song lyrics can explain, and more than you will ever know. Happy Valentine's and forever! 💕`
+            }
+        };
+
+        function startGame() {
+            const inputName = document.getElementById('partnerName').value.trim();
+            if (inputName) {
+                userName = inputName;
+            }
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('storyContent').style.display = 'block';
+            goToNode('start');
+        }
+
+        function goToNode(nodeId) {
+            const node = storyTree[nodeId];
+            if (!node) return;
+
+            if (node.isEnding) {
+                showEnding(node);
+            } else {
+                showStoryNode(node);
+            }
+        }
+
+        function showStoryNode(node) {
+            const storyTextEl = document.getElementById('storyText');
+            const optionsContainer = document.getElementById('optionsContainer');
+
+            storyTextEl.style.animation = 'none';
+            storyTextEl.offsetHeight; // trigger reflow
+            storyTextEl.style.animation = 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            storyTextEl.innerHTML = typeof node.text === 'function' ? node.text() : node.text;
+
+            optionsContainer.innerHTML = '';
+            node.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'btn-option';
+                button.innerHTML = option.text;
+                button.onclick = () => goToNode(option.target);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function showEnding(node) {
+            document.getElementById('storyContent').style.display = 'none';
+            const endingContent = document.getElementById('endingContent');
+            endingContent.style.display = 'block';
+
+            document.getElementById('endingTitle').innerText = node.title;
+            document.getElementById('endingText').innerHTML = typeof node.text === 'function' ? node.text() : node.text;
+        }
+
+        function restartGame() {
+            document.getElementById('endingContent').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('partnerName').value = '';
+        }
+
+        // Ambient Floating Particles (Hearts + Stars)
+        function createParticles() {
+            const container = document.getElementById('particlesBg');
+            const icons = ['💖', '✨', '🌸', '💕', '⭐', '🌷'];
+            for (let i = 0; i < 22; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = icons[Math.floor(Math.random() * icons.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (7 + Math.random() * 7) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.fontSize = (15 + Math.random() * 16) + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>
